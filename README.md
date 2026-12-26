@@ -11,7 +11,7 @@ Current release: **1.0.1-rc.3**. RC.1, RC.2 and RC.3 passed the user's runtime c
 
 ## Development
 
-Requires Node.js 20 or later and npm.
+Requires Node.js 26 LTS and npm (shared development baseline).
 
 ```bash
 npm ci
