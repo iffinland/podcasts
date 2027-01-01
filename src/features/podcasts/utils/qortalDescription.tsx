@@ -1,4 +1,5 @@
-import { MouseEvent, ReactNode } from 'react';
+import { ReactNode } from 'react';
+import { openQortalLink } from '../../../services/qortal/links';
 
 const QORTAL_LINK_REGEX = /qortal:\/\/[^\s]+/gi;
 const TRAILING_PUNCTUATION_REGEX = /[.,!?;:)\]}]+$/;
@@ -17,25 +18,7 @@ const splitLinkAndTrailingPunctuation = (value: string) => {
 };
 
 export const renderQortalLinkedText = (value: string): ReactNode => {
-  return renderQortalLinkedTextWithOptions(value, {
-    openInNewTab: true,
-  });
-};
-
-interface RenderQortalLinkedTextOptions {
-  openInNewTab?: boolean;
-  onLinkClick?: (link: string, event: MouseEvent<HTMLAnchorElement>) => void;
-}
-
-export const renderQortalLinkedTextWithOptions = (
-  value: string,
-  options?: RenderQortalLinkedTextOptions
-): ReactNode => {
-  if (!value) {
-    return value;
-  }
-
-  const { openInNewTab = true, onLinkClick } = options ?? {};
+  if (!value) return value;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
 
@@ -54,23 +37,7 @@ export const renderQortalLinkedTextWithOptions = (
 
     if (link.length > 0) {
       nodes.push(
-        <a
-          key={`${matchIndex}-${link}`}
-          href={link}
-          onClick={
-            onLinkClick
-              ? (event) => {
-                  onLinkClick(link, event);
-                }
-              : undefined
-          }
-          {...(openInNewTab
-            ? {
-                target: '_blank',
-                rel: 'noopener noreferrer',
-              }
-            : {})}
-        >
+        <a key={`${matchIndex}-${link}`} href={link} onClick={openQortalLink}>
           {link}
         </a>
       );

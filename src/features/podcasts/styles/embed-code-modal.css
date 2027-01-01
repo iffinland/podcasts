@@ -15,8 +15,8 @@
 .embed-code-modal textarea,
 .embed-code-modal button {
   border-radius: var(--button-radius);
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   padding: 8px;
   font-family: inherit;
 }

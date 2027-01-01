@@ -19,7 +19,7 @@ interface AppSidebarProps {
 
 const AppSidebar = ({ side }: AppSidebarProps) => {
   const { catalogComplete } = usePodcastCrud('', false);
-  const { isComplete } = useEpisodeEngagement(null);
+  const { isComplete, tipsReady } = useEpisodeEngagement(null);
   const navigate = useNavigate();
   const location = useLocation();
   const isBrowsePage = location.pathname === '/episodes';
@@ -292,7 +292,8 @@ const AppSidebar = ({ side }: AppSidebarProps) => {
             <strong>{item.title}</strong>
             <small>@{item.ownerName}</small>
             <span>
-              Likes: {item.likes} | Tips: {item.tips}
+              Likes: {item.likes} | Tips: {tipsReady ? item.tips : '…'}
+              {item.tips > 0 ? ` (${item.tipTotal} QORT)` : ''}
             </span>
             <button
               type="button"

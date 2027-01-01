@@ -6,11 +6,11 @@
   padding: 10px;
   display: grid;
   gap: 8px;
-  background: linear-gradient(180deg, #fff6e9 0%, #efd7b6 100%);
-  border: 2px solid #b8864a;
+  background: var(--player-bg);
+  border: 2px solid var(--player-line);
   box-shadow:
     0 14px 28px rgba(62, 34, 7, 0.38),
-    0 0 0 1px rgba(255, 250, 241, 0.7) inset;
+    0 0 0 1px var(--player-glow) inset;
 }
 
 .floating-mini-player.is-dragging {
@@ -23,7 +23,7 @@
   font-weight: 700;
   cursor: grab;
   user-select: none;
-  color: #5b3712;
+  color: var(--text-tone);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -32,7 +32,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 700;
-  color: #4f3210;
+  color: var(--text-tone);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -49,8 +49,8 @@
 }
 
 .floating-mini-player__actions button {
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   border-radius: var(--button-radius);
   padding: 6px 8px;
   font-family: inherit;
@@ -63,5 +63,5 @@
 }
 
 .floating-mini-player__error {
-  color: #8b1f1f;
+  color: var(--error-text);
 }

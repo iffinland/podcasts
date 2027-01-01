@@ -8,6 +8,10 @@ import {
   type FeedbackPayload,
   type FeedbackSyncProgress,
 } from '../../../services/engagement/episodeEngagementService';
+import {
+  verifyTips,
+  type VerifiedTip,
+} from '../../../services/engagement/tipVerification';
 import { errorMessage } from '../../../services/qortal/qortalClient';
 let snapshot = {
   feedback: [] as FeedbackPayload[],
@@ -21,6 +25,10 @@ let snapshot = {
   failed: 0,
   discovering: false,
   localPending: 0,
+  tips: new Map<string, VerifiedTip & { ownerName: string }>(),
+  tipsChecking: false,
+  tipsReady: false,
+  tipsFailed: 0,
 };
 const listeners = new Set<() => void>();
 const locks = new Set<string>();
@@ -59,6 +67,24 @@ const reconcile = (incoming: FeedbackPayload[]) => {
   }
   return [...current.values()];
 };
+let tipRun = 0;
+/** Compares the tips that listeners report with payments on the blockchain. */
+const checkTips = async () => {
+  const run = ++tipRun;
+  patch({ tipsChecking: true });
+  const { verified, failed } = await verifyTips(
+    snapshot.feedback
+      .filter((item) => item.tipCount > 0 && item.tipTotal > 0)
+      .map((item) => ({ ...item, key: feedbackKey(item) }))
+  );
+  if (run === tipRun)
+    patch({
+      tips: verified,
+      tipsChecking: false,
+      tipsReady: true,
+      tipsFailed: failed,
+    });
+};
 const refresh = () => {
   if (flight) return flight;
   let progress: FeedbackSyncProgress = {
@@ -95,6 +121,7 @@ const refresh = () => {
         localPending: localFeedback.size,
       })
     )
+    .then(() => void checkTips())
     .catch((error) => patch({ error: errorMessage(error), isComplete: false }))
     .finally(() => {
       flight = null;
@@ -113,32 +140,48 @@ const put = (feedback: FeedbackPayload) => {
     localPending: localFeedback.size,
   });
 };
+type EpisodeStats = { likes: number; tips: number; tipTotal: number };
 type AggregateIndex = {
-  stats: Map<string, { likes: number; tips: number }>;
+  tips: typeof snapshot.tips;
+  stats: Map<string, EpisodeStats>;
   likedByUser: Map<string, Set<string>>;
 };
 const aggregateCache = new WeakMap<FeedbackPayload[], AggregateIndex>();
 const aggregateKey = (episodeId: string, ownerName?: string) =>
   JSON.stringify([ownerName?.toLowerCase() ?? null, episodeId]);
-const aggregateFeedback = (feedback: FeedbackPayload[]) => {
+const noStats: EpisodeStats = { likes: 0, tips: 0, tipTotal: 0 };
+const aggregateFeedback = (
+  feedback: FeedbackPayload[],
+  tips: typeof snapshot.tips
+) => {
   const hit = aggregateCache.get(feedback);
-  if (hit) return hit;
-  const stats = new Map<string, { likes: number; tips: number }>();
+  if (hit?.tips === tips) return hit;
+  const stats = new Map<string, EpisodeStats>();
   const likedByUser = new Map<string, Set<string>>();
   for (const item of feedback) {
     const key = aggregateKey(item.episodeId, item.ownerName);
-    const previous = stats.get(key) ?? { likes: 0, tips: 0 };
+    const previous = stats.get(key) ?? noStats;
     stats.set(key, {
+      ...previous,
       likes: previous.likes + (item.like ? 1 : 0),
-      tips: previous.tips + item.tipCount,
     });
+    const tip = tips.get(feedbackKey(item));
+    if (tip?.count) {
+      const tipKey = aggregateKey(item.episodeId, tip.ownerName);
+      const before = stats.get(tipKey) ?? noStats;
+      stats.set(tipKey, {
+        ...before,
+        tips: before.tips + tip.count,
+        tipTotal: before.tipTotal + tip.total,
+      });
+    }
     if (item.like) {
       const user = item.userName.toLowerCase();
       if (!likedByUser.has(user)) likedByUser.set(user, new Set());
       likedByUser.get(user)!.add(key);
     }
   }
-  const result = { stats, likedByUser };
+  const result = { tips, stats, likedByUser };
   aggregateCache.set(feedback, result);
   return result;
 };
@@ -161,8 +204,8 @@ export const useEpisodeEngagement = (activeName: string | null) => {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, []);
   const aggregates = useMemo(
-    () => aggregateFeedback(state.feedback),
-    [state.feedback]
+    () => aggregateFeedback(state.feedback, state.tips),
+    [state.feedback, state.tips]
   );
   const getStats = useCallback(
     (episode: PodcastEpisode) => {
@@ -172,7 +215,9 @@ export const useEpisodeEngagement = (activeName: string | null) => {
       const legacy = aggregates.stats.get(aggregateKey(episode.episodeId));
       return {
         likes: (own?.likes ?? 0) + (legacy?.likes ?? 0),
-        tips: (own?.tips ?? 0) + (legacy?.tips ?? 0),
+        tips: own?.tips ?? 0,
+        // Sums of 0.1 and the like would show as 0.30000000000000004.
+        tipTotal: Number((own?.tipTotal ?? 0).toFixed(8)),
       };
     },
     [aggregates]
@@ -233,6 +278,7 @@ export const useEpisodeEngagement = (activeName: string | null) => {
             ownerName: episode.ownerName,
           })
         );
+        void checkTips();
       } finally {
         locks.delete(key);
       }

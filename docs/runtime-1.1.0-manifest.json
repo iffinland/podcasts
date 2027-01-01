@@ -1,0 +1,28 @@
+{
+  "version": "1.1.0",
+  "runtime_approved_by_user": false,
+  "files": {
+    "assets/BrowseEpisodesPage-CcBYuUgZ.js": "672f15bc1f9207d93b7ff4c202d4655900d787f1b183088cd23a7834d055517d",
+    "assets/BrowseEpisodesPage-CtTm1p6_.css": "f5cebd502ed3d0d4d801509bbaaf06dfb15c133d54e4ab01feb3e8d4f797fa40",
+    "assets/EpisodeComposerModal-DOU5nHP1.js": "13052861f9a0d2782d6f3ae598ba951a30f790e1627dc54551f85ca3dd12c73a",
+    "assets/HomePage-D18VaPPf.js": "aa072cbe8e8399b1c3a66ad8572464fc3bb28fc8ea0f0dc08a728fdc992fe2fb",
+    "assets/HomePage-xgjxisE1.css": "102e49191c647d89c8caf426ecbd01236fba7188bdaaafa2307b5d730a938122",
+    "assets/Inter-Bold-CBphcbpR.woff2": "42a1625fe725efda4ecf6e172816d2bd74088272ecee2b2a203d2bd5a22e85d2",
+    "assets/Inter-ExtraBold-Ck41BU4i.woff2": "0dbcb256db51a05b35183491e7d3d60d290ccdb95ec0db3b9be8a2a23837d20c",
+    "assets/Inter-Regular-BCBObkLV.woff2": "74f6c27d5b50293e6ed68a2d8d4157ddf324bac799da9831bd57bd73e8edd09f",
+    "assets/Inter-SemiBold-Cw_WG3Np.woff2": "fc445f03d62781ee6532b475dad3401c36293b618a5cd53b041e2eff3aad3a2e",
+    "assets/MyPublishedEpisodesPage-CC-wg3fX.js": "9541e40cfba83153ac783abb18ccde6a4f72eb4e4c6f3265a968add2b32ac2ef",
+    "assets/MyPublishedEpisodesPage-h-lLmZCF.css": "3d518452ae8948444e9f7946c934732d6c06502f6b92fed91b1223af017d7ef0",
+    "assets/index-COtr56fC.css": "0b201d52695b4255a7026c65aa8c9cb36d5ea4ed42eddae79a74cbc07943c3e2",
+    "assets/index-CkrUgbnL.js": "b959c902d95d2634cc4d37de9b7a83925aabcd864aeb220892e8d74395c959cf",
+    "assets/publicationJobs-BwqwhsGj.js": "a83220af4ea4a69543d6e366fa4d361c79a00b8887acbc83a50f6e822146d4c0",
+    "assets/shareAndClipboard-D0M3U1sw.js": "79896e2e3aa3b9f6e657eda7b82bf03820ddd9199f5488562ac6a6c11943d176",
+    "assets/shareAndClipboard-zLJVU6Da.css": "257ad72ca4dd23b17e6428624976165dc5157f959e7610f64144a7adb42fc72d",
+    "favicon.ico": "373b795f3c83aeefa9a365915ce3cdac9d09f232aecd75ef6eb7f117230e9ff8",
+    "index.html": "e87fb1f6e27ce681c52b3a6065655b307e283e62ce94a201d4e100d873a814df",
+    "podcast-logo-rounded-corner.png": "3842bfca8a6f0932108061c0c5436eb3b8c2615b1099b0d97715c38f6c9b981c"
+  },
+  "widget_files": {
+    "index.html": "b745889437768ce2b0ab63d97277287e6e6316a9cddac55573017e5ebe5a4902"
+  }
+}

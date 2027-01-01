@@ -22,15 +22,15 @@
 
 .category-filter-panel button {
   border-radius: var(--button-radius);
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   color: inherit;
   padding: 6px 10px;
   font-family: inherit;
 }
 
 .category-filter-panel button.is-active {
-  background: #ead4b2;
-  border-color: #a78655;
+  background: var(--active-bg);
+  border-color: var(--active-line);
   font-weight: 700;
 }

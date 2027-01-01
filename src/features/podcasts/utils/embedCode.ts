@@ -39,7 +39,10 @@ export const buildHtmlAudioEmbedCode = (
   title: string,
   detailUrl: string
 ): string => {
-  const safeUrl = escapeHtml(new URL(audioUrl, window.location.origin).href);
+  // Without the host: the page that carries the code is read through the
+  // reader's own node, and this node's address means nothing there.
+  const { pathname, search } = new URL(audioUrl, window.location.origin);
+  const safeUrl = escapeHtml(pathname + search);
   const safeTitle = escapeHtml(title);
   const safeDetailUrl = escapeHtml(detailUrl);
   const downloadFilename = escapeHtml(buildDownloadFilename(title));

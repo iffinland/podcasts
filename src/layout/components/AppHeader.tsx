@@ -83,7 +83,7 @@ const AppHeader = () => {
           onClick={() => void handleJoinChat()}
           disabled={isJoiningChat}
         >
-          <strong>JOIN THE OUR CHAT</strong>
+          <strong>JOIN OUR CHAT</strong>
           <span>Discussions / Feedback</span>
         </button>
 

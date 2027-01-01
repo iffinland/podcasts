@@ -1,7 +1,7 @@
 .wallet-panel {
-  border: 1px solid #d8c4a8;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f8ebd8;
+  background: var(--soft-bg);
   padding: 12px;
   min-height: 0;
   overflow: auto;
@@ -26,8 +26,8 @@
 .wallet-panel__form button,
 .wallet-panel__form input {
   border-radius: var(--button-radius);
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   padding: 8px;
   font-family: inherit;
 }
@@ -43,7 +43,7 @@
 }
 
 .wallet-panel__error {
-  color: #8e3121;
+  color: var(--error-text);
   font-weight: 700;
 }
 

@@ -58,15 +58,17 @@ export const IdentityProvider = ({ children }: { children: ReactNode }) => {
     let cancelled = false;
     void requestQortal<UserAccount>({ action: 'GET_USER_ACCOUNT' })
       .then(async (account) => {
+        // The name chosen in Hub comes first; older hosts do not tell it.
         let name = account.name ?? '';
-        try {
-          name = await requestQortal<string>({
-            action: 'GET_PRIMARY_NAME',
-            address: account.address,
-          });
-        } catch {
-          /* Names lookup below provides a fallback. */
-        }
+        if (!name)
+          try {
+            name = await requestQortal<string>({
+              action: 'GET_PRIMARY_NAME',
+              address: account.address,
+            });
+          } catch {
+            /* Names lookup below provides a fallback. */
+          }
         if (!cancelled) setAuth({ ...account, name, isLoadingUser: false });
       })
       .catch(() => {

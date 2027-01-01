@@ -27,6 +27,16 @@ export default function StatisticsStatus() {
             : ''}
         </p>
       )}
+      {statistics.tipsChecking ? (
+        <p>Checking tips on the blockchain...</p>
+      ) : statistics.tipsFailed > 0 ? (
+        <p>
+          Tips that could not be checked and are not counted:{' '}
+          {statistics.tipsFailed}.
+        </p>
+      ) : (
+        <p>Tips count only when the payment is on the blockchain.</p>
+      )}
       {statistics.error && <p>{statistics.error}</p>}
       <button
         type="button"

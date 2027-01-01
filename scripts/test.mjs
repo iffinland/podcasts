@@ -4,14 +4,15 @@ import { spawnSync } from 'node:child_process';
 await mkdir('.test-build', { recursive: true });
 try {
   await build({
-    entryPoints: ['tests/regression.test.tsx'],
+    entryPoints: ['tests/regression.test.tsx', 'tests/release-1.1.test.tsx'],
     bundle: true,
     platform: 'node',
     format: 'esm',
     packages: 'external',
     jsx: 'automatic',
     loader: { '.css': 'empty' },
-    outfile: '.test-build/regression.test.mjs',
+    outdir: '.test-build',
+    outExtension: { '.js': '.mjs' },
     define: { 'import.meta.env': '{"MODE":"test","BASE_URL":"./"}' },
     plugins: [
       {
@@ -51,6 +52,7 @@ try {
       './tests/setup.mjs',
       '--test',
       '.test-build/regression.test.mjs',
+      '.test-build/release-1.1.test.mjs',
     ],
     { stdio: 'inherit', timeout: 60_000 }
   );

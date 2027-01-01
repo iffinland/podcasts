@@ -23,9 +23,9 @@
   margin: 0;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #c46868;
-  background: #ffecec;
-  color: #8b1f1f;
+  border: 1px solid var(--error-line);
+  background: var(--error-bg);
+  color: var(--error-text);
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -68,8 +68,8 @@
 
 .featured-episode__head button {
   border-radius: var(--button-radius);
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   padding: 8px 10px;
   font-family: inherit;
 }
@@ -77,8 +77,8 @@
 .featured-episode__read-more {
   display: inline-block;
   border-radius: var(--button-radius);
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   color: inherit;
   padding: 6px 10px;
   font-family: inherit;
@@ -121,10 +121,10 @@
 }
 
 .recent-episodes__item {
-  border: 1px solid #d8c4a8;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 8px;
-  background: #fdf5e8;
+  background: var(--card-bg);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -142,7 +142,7 @@
 }
 
 .recent-episodes__description {
-  color: #6a4a28;
+  color: var(--text-tone);
 }
 
 @media (max-width: 1024px) {

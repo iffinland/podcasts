@@ -19,7 +19,6 @@ type Language =
 type Theme = 'dark' | 'light';
 
 interface CustomWindow extends Window {
-  _qdnTheme: Theme;
   _qdnLang: Language;
 }
 const customWindow = window as unknown as CustomWindow;
@@ -28,13 +27,6 @@ export const useIframe = () => {
   const setTheme = useSetAtom(themeAtom);
   const navigate = useNavigate();
   useEffect(() => {
-    const themeColorDefault = customWindow?._qdnTheme;
-    if (themeColorDefault === 'dark') {
-      setTheme(EnumTheme.DARK);
-    } else if (themeColorDefault === 'light') {
-      setTheme(EnumTheme.LIGHT);
-    }
-
     const languageDefault = customWindow?._qdnLang;
 
     if (supportedLanguages?.includes(languageDefault)) {
@@ -49,10 +41,13 @@ export const useIframe = () => {
         language: Language;
       };
     }) {
-      if (event.data?.action === 'NAVIGATE_TO_PATH' && event.data.path) {
-        navigate(event.data.path); // Navigate directly to the specified path
-
-        // Send a response back to the parent window after navigation is handled
+      if (
+        event.data?.action === 'NAVIGATE_TO_PATH' &&
+        typeof event.data.path === 'string'
+      ) {
+        // Hub sends an empty path for the first page. It reloads the whole app
+        // when no answer comes.
+        void navigate(event.data.path || '/');
         window.parent.postMessage(
           { action: 'NAVIGATION_SUCCESS', path: event.data.path },
           '*'

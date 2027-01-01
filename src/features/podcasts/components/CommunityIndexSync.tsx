@@ -30,6 +30,7 @@ export default function CommunityIndexSync() {
         ownerName: item.episode.ownerName,
         likes: item.likes,
         tips: item.tips,
+        tipTotal: item.tipTotal,
         episode: item.episode,
       }))
     );

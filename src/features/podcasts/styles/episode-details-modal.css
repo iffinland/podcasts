@@ -35,8 +35,8 @@
 .episode-details-modal__play {
   margin-top: 6px;
   width: fit-content;
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   border-radius: var(--button-radius);
   padding: 6px 10px;
   font-family: inherit;
@@ -45,7 +45,7 @@
 .episode-details-modal__section {
   display: grid;
   gap: 6px;
-  border-top: 1px solid #e1cdae;
+  border-top: 1px solid var(--line);
   padding-top: 10px;
 }
 

@@ -55,10 +55,10 @@
 }
 
 .browse-episodes__item {
-  border: 1px solid #d8c4a8;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px;
-  background: #fdf5e8;
+  background: var(--card-bg);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px;
@@ -80,7 +80,7 @@
 .browse-episodes__read-more {
   border: none;
   background: none;
-  color: #7a4a18;
+  color: var(--link);
   font-weight: 600;
   padding: 0;
   cursor: pointer;
@@ -103,13 +103,13 @@
 }
 
 .browse-episodes__page-numbers button.is-active {
-  background: #ead4b2;
-  border-color: #a78655;
+  background: var(--active-bg);
+  border-color: var(--active-line);
   font-weight: 700;
 }
 
 .browse-episodes__error {
-  color: #8e3121;
+  color: var(--error-text);
   font-weight: 700;
 }
 

@@ -7,6 +7,10 @@ import {
 } from 'react';
 import { forgetMediaReady } from '../../../services/media/qdnMedia';
 import { getThumbnailResourceUrl } from '../../../services/qdn/podcastQdnService';
+import {
+  claimPlayback,
+  onPlaybackClaimed,
+} from '../../../services/media/playbackFocus';
 import { useGlobalPlayback } from '../context/GlobalPlaybackContext';
 import { toEpisodeKey } from '../hooks/podcastKeys';
 import EpisodeDetailsModal from './EpisodeDetailsModal';
@@ -113,6 +117,9 @@ const FloatingMiniPlayer = () => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  // The Home widget, or the app in another tab, has started to play.
+  useEffect(() => onPlaybackClaimed(() => audioRef.current?.pause()), []);
 
   useEffect(() => {
     if (isDragging) return;
@@ -303,6 +310,7 @@ const FloatingMiniPlayer = () => {
           }}
           onPlay={(event) => {
             if (event.currentTarget === audioRef.current) {
+              claimPlayback();
               setPlaybackError(null);
               setPlayingState(true);
             }

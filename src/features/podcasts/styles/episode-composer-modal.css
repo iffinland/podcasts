@@ -33,8 +33,8 @@
 .episode-modal__form input,
 .episode-modal__form textarea {
   border-radius: var(--button-radius);
-  border: 1px solid #c7ad8b;
-  background: #fff8ef;
+  border: 1px solid var(--line-strong);
+  background: var(--field-bg);
   padding: 8px;
   font-family: inherit;
 }
@@ -54,9 +54,9 @@
   margin: 0;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid #c7ad8b;
-  background: #fff2dd;
-  color: #5a3a18;
+  border: 1px solid var(--line-strong);
+  background: var(--card-bg);
+  color: var(--text-tone);
   font-weight: 600;
 }
 
@@ -64,9 +64,9 @@
   margin: 0;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid #c46868;
-  background: #ffecec;
-  color: #8b1f1f;
+  border: 1px solid var(--error-line);
+  background: var(--error-bg);
+  color: var(--error-text);
 }
 
 .episode-modal__form label {
@@ -77,9 +77,9 @@
 .episode-modal__categories {
   margin: 0;
   padding: 8px;
-  border: 1px solid #c7ad8b;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #fff8ef;
+  background: var(--field-bg);
 }
 
 .episode-modal__categories legend {

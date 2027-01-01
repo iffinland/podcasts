@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { PodcastEpisode } from '../../../types/podcast';
+import { decodeFully } from '../../../services/qortal/links';
 import { toEpisodeKey } from './podcastKeys';
 interface UseOpenSharedEpisodeInput {
   episodes: PodcastEpisode[];
@@ -21,11 +22,7 @@ export const useOpenSharedEpisode = ({
     let key = new URLSearchParams(location.search).get('episode');
     const match = location.pathname.match(/^\/e\/(.+)$/);
     if (match) {
-      try {
-        key = decodeURIComponent(match[1]);
-      } catch {
-        return;
-      }
+      key = decodeFully(match[1]);
     }
     if (!key || key === handled.current) return;
     const requestedKey = key;

@@ -7,6 +7,7 @@ type TopEpisodeEntry = {
   ownerName: string;
   likes: number;
   tips: number;
+  tipTotal: number;
   episode: PodcastEpisode;
 };
 

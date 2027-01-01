@@ -27,3 +27,11 @@ window.matchMedia = () => ({
   addEventListener() {},
   removeEventListener() {},
 });
+// An open channel keeps Node running after the last test.
+const Channel = globalThis.BroadcastChannel;
+globalThis.BroadcastChannel = class extends Channel {
+  constructor(name) {
+    super(name);
+    this.unref();
+  }
+};

@@ -2,6 +2,13 @@ import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { PodcastEpisode } from '../../../types/podcast';
 import { PODCAST_CATEGORIES } from '../constants/podcastCategories';
 import type { SaveProgress } from '../hooks/usePodcastCrud';
+import {
+  type ComposerDraft,
+  clearComposerDraft,
+  composerDraftKey,
+  readComposerDraft,
+  saveComposerDraft,
+} from '../utils/composerDraft';
 import '../styles/episode-composer-modal.css';
 
 interface EpisodeComposerModalProps {
@@ -61,31 +68,61 @@ const EpisodeComposerModal = ({
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isRestored, setIsRestored] = useState(false);
+  const draftKey = composerDraftKey(
+    activeName,
+    mode === 'edit' ? editingEpisode : null
+  );
+  const original = useMemo(
+    () => ({
+      title: (mode === 'edit' && editingEpisode?.title) || '',
+      description: (mode === 'edit' && editingEpisode?.description) || '',
+      tags:
+        mode === 'edit' && editingEpisode
+          ? tagsToText(editingEpisode.tags)
+          : '',
+      categories: (mode === 'edit' && editingEpisode?.categories) || [],
+    }),
+    [mode, editingEpisode]
+  );
+  const fill = (draft: ComposerDraft) => {
+    setTitle(draft.title);
+    setDescription(draft.description);
+    setTagsInput(draft.tags);
+    setCategories(draft.categories);
+  };
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
-    if (mode === 'edit' && editingEpisode) {
-      setTitle(editingEpisode.title);
-      setDescription(editingEpisode.description);
-      setTagsInput(tagsToText(editingEpisode.tags));
-      setCategories(editingEpisode.categories);
-      setAudioFile(null);
-      setThumbnailFile(null);
-      setSubmitError(null);
-      return;
-    }
-
-    setTitle('');
-    setDescription('');
-    setTagsInput('');
-    setCategories([]);
+    const draft = readComposerDraft(draftKey);
+    fill(draft ?? original);
+    setIsRestored(Boolean(draft));
     setAudioFile(null);
     setThumbnailFile(null);
     setSubmitError(null);
-  }, [isOpen, mode, editingEpisode]);
+  }, [isOpen, draftKey, original]);
+
+  /** Called on every change the user makes, never for the form's first state. */
+  const change = (part: Partial<ComposerDraft>) => {
+    const next = {
+      title,
+      description,
+      tags: tagsInput,
+      categories,
+      ...part,
+    };
+    fill(next);
+    if (JSON.stringify(next) === JSON.stringify(original))
+      clearComposerDraft(draftKey);
+    else saveComposerDraft(draftKey, next);
+  };
+  const isChanged =
+    Boolean(audioFile || thumbnailFile) ||
+    JSON.stringify({ title, description, tags: tagsInput, categories }) !==
+      JSON.stringify(original);
 
   const modalTitle = useMemo(() => {
     return mode === 'edit' ? 'Edit episode' : 'Publish new episode';
@@ -104,12 +141,10 @@ const EpisodeComposerModal = ({
   }
 
   const toggleCategory = (category: string) => {
-    setCategories((previous) => {
-      if (previous.includes(category)) {
-        return previous.filter((item) => item !== category);
-      }
-
-      return [...previous, category];
+    change({
+      categories: categories.includes(category)
+        ? categories.filter((item) => item !== category)
+        : [...categories, category],
     });
   };
 
@@ -123,6 +158,9 @@ const EpisodeComposerModal = ({
     const tags = toTagsArray(tagsInput);
 
     setSubmitError(null);
+    if (mode === 'create' && !audioFile) return;
+    // From here the unfinished publication itself is saved, with its files.
+    clearComposerDraft(draftKey);
 
     try {
       if (mode === 'edit' && editingEpisode) {
@@ -157,6 +195,12 @@ const EpisodeComposerModal = ({
       const message =
         error instanceof Error ? error.message : 'Failed to save episode.';
       setSubmitError(message);
+      saveComposerDraft(draftKey, {
+        title,
+        description,
+        tags: tagsInput,
+        categories,
+      });
     }
   };
 
@@ -168,7 +212,13 @@ const EpisodeComposerModal = ({
       (mode === 'edit' && saveProgress.operation === 'edit'));
 
   return (
-    <div className="episode-modal__backdrop" onClick={onClose}>
+    <div
+      className="episode-modal__backdrop"
+      onClick={() => {
+        // A click beside the form must not take the text away.
+        if (!isChanged) onClose();
+      }}
+    >
       <section
         className="episode-modal surface"
         onClick={(event) => event.stopPropagation()}
@@ -187,6 +237,24 @@ const EpisodeComposerModal = ({
           {showProgress ? (
             <p className="episode-modal__status">{saveProgress.message}</p>
           ) : null}
+          {isRestored && !isSaving ? (
+            <div className="episode-modal__status" role="status">
+              <p>
+                Your unfinished text is back. Files are not kept: choose them
+                again.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  clearComposerDraft(draftKey);
+                  fill(original);
+                  setIsRestored(false);
+                }}
+              >
+                Discard this draft
+              </button>
+            </div>
+          ) : null}
           {visibleError ? (
             <p className="episode-modal__error">{visibleError}</p>
           ) : null}
@@ -196,7 +264,7 @@ const EpisodeComposerModal = ({
             <input
               type="text"
               value={title}
-              onChange={(event) => setTitle(event.target.value)}
+              onChange={(event) => change({ title: event.target.value })}
               required
               disabled={isSaving || !activeName}
             />
@@ -206,7 +274,7 @@ const EpisodeComposerModal = ({
             Description
             <textarea
               value={description}
-              onChange={(event) => setDescription(event.target.value)}
+              onChange={(event) => change({ description: event.target.value })}
               rows={3}
               required
               disabled={isSaving || !activeName}
@@ -218,7 +286,7 @@ const EpisodeComposerModal = ({
             <input
               type="text"
               value={tagsInput}
-              onChange={(event) => setTagsInput(event.target.value)}
+              onChange={(event) => change({ tags: event.target.value })}
               placeholder="web3, podcast, qortal"
               disabled={isSaving || !activeName}
             />

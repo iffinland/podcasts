@@ -1,8 +1,7 @@
 import { PodcastEpisode } from '../../../types/podcast';
-import { requestQortal } from '../../../services/qortal/qortalClient';
 import { useGlobalPlayback } from '../context/GlobalPlaybackContext';
 import EpisodeQuickActions from './EpisodeQuickActions';
-import { renderQortalLinkedTextWithOptions } from '../utils/qortalDescription';
+import { renderQortalLinkedText } from '../utils/qortalDescription';
 import EpisodeThumbnail from './EpisodeThumbnail';
 import '../styles/episode-composer-modal.css';
 import '../styles/episode-details-modal.css';
@@ -99,16 +98,7 @@ const EpisodeDetailsModal = ({
               <h4>Description</h4>
               <p>
                 {episode.description
-                  ? renderQortalLinkedTextWithOptions(episode.description, {
-                      openInNewTab: false,
-                      onLinkClick: (link, event) => {
-                        event.preventDefault();
-                        void requestQortal<unknown>({
-                          action: 'OPEN_NEW_TAB',
-                          qortalLink: link,
-                        });
-                      },
-                    })
+                  ? renderQortalLinkedText(episode.description)
                   : 'No description provided.'}
               </p>
             </div>

@@ -1,7 +1,7 @@
 .episode-thumb {
   border-radius: 10px;
-  border: 1px solid #cdb596;
-  background: #f2dfc4;
+  border: 1px solid var(--line-strong);
+  background: var(--soft-bg);
   object-fit: cover;
   display: grid;
   place-items: center;
